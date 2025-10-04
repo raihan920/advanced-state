@@ -1,11 +1,6 @@
 import Todo from "./Todo";
 
-export default function TodoList({
-	todos,
-	onChangeTodo,
-	onDeleteTodo,
-	onCancelTodo,
-}) {
+export default function TodoList({ todos, onChangeTodo, onDeleteTodo }) {
 	return (
 		<ul>
 			{todos.map((todo) => (

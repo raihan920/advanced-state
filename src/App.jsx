@@ -1,41 +1,24 @@
 import "./App.css";
-import { useState } from "react";
+import { useReducer, useState } from "react";
 import AddTodo from "./components/AddTodo";
 import TodoList from "./components/TodoList";
 import initialTodos from "./data/initialTodos";
 import getNextTodoId from "./utils/getNextTodoId";
+import todosReducer from "./reducers/todosReducer";
 
 function App() {
-	const [todos, setTodos] = useState(initialTodos);
+	const [todos, dispatch] = useReducer(todosReducer, initialTodos);
 
 	const handleChangeTodo = (todo) => {
-		const changedTodos = todos.map((t) => {
-			if (t.id === todo.id) {
-				return {
-					...t,
-					title: todo.title,
-					done: todo.done,
-				};
-			}
-			return t;
-		});
-		setTodos(changedTodos);
+		dispatch({ type: "change", todo });
 	};
 
 	const handleDeleteTodo = (id) => {
-		const filteredTodos = todos.filter((t) => t.id !== id);
-		setTodos(filteredTodos);
+		dispatch({ type: "delete", id });
 	};
 
 	const handleAddTodo = (title) => {
-		setTodos([
-			...todos,
-			{
-				id: getNextTodoId(todos),
-				title,
-				done: false,
-			},
-		]);
+		dispatch({ type: "add", title });
 	};
 
 	return (
