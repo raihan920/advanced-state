@@ -5,9 +5,10 @@ import TodoList from "./components/TodoList";
 import initialTodos from "./data/initialTodos";
 import getNextTodoId from "./utils/getNextTodoId";
 import todosReducer from "./reducers/todosReducer";
+import { useImmerReducer } from "use-immer";
 
 function App() {
-	const [todos, dispatch] = useReducer(todosReducer, initialTodos);
+	const [todos, dispatch] = useImmerReducer(todosReducer, initialTodos);
 
 	const handleChangeTodo = (todo) => {
 		dispatch({ type: "change", todo });

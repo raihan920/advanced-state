@@ -1,28 +1,20 @@
 import getNextTodoId from "../utils/getNextTodoId";
-export default function todosReducer(todos, action) {
+export default function todosReducer(draftTodos, action) {
 	switch (action.type) {
-		case "change":
-			return todos.map((t) => {
-				if (t.id === action.todo.id) {
-					return {
-						...t,
-						title: action.todo.title,
-						done: action.done,
-					};
-				}
-				return t;
-			});
+		case "change": {
+			const index = draftTodos.findIndex((t) => t.id === action.todo.id);
+			draftTodos[index] = action.todo;
+			break;
+		}
 		case "add":
-			return [
-				...todos,
-				{
-					id: getNextTodoId(todos),
-					title: action.title,
-					done: false,
-				},
-			];
+			draftTodos.push({
+				id: getNextTodoId(draftTodos),
+				title: action.title,
+				done: false,
+			});
+			break;
 		case "delete":
-			return todos.filter((t) => t.id !== action.id);
+			return draftTodos.filter((t) => t.id !== action.id);
 		default:
 			throw new Error("Unknown action type");
 	}
