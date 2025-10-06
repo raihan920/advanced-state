@@ -1,6 +1,10 @@
-import { useState } from "react";
-export default function AddTodo({ onAddTodo }) {
+import { useState, useContext } from "react";
+import TodosContext from "../contexts/TodosContext";
+
+export default function AddTodo() {
 	const [title, setTitle] = useState("");
+	const { onAddTodo } = useContext(TodosContext);
+
 	return (
 		<>
 			<input

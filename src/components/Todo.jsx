@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import TodoContent from "./TodoContent";
-export default function Todo({ todo, onChangeTodo, onDeleteTodo }) {
+import TodosContext from "../contexts/TodosContext";
+export default function Todo({ todo }) {
+	const { onChangeTodo, onDeleteTodo } = useContext(TodosContext);
 	return (
 		<>
 			<input
@@ -14,7 +16,7 @@ export default function Todo({ todo, onChangeTodo, onDeleteTodo }) {
 					})
 				}
 			/>
-			<TodoContent todo={todo} onChangeTodo={onChangeTodo} />
+			<TodoContent todo={todo} />
 			<button onClick={() => onDeleteTodo(todo.id)}>Delete</button>
 		</>
 	);

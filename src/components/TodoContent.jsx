@@ -1,6 +1,8 @@
-import { useState } from "react";
-export default function TodoContent({ todo, onChangeTodo }) {
+import { useContext, useState } from "react";
+import TodosContext from "../contexts/TodosContext";
+export default function TodoContent({ todo }) {
 	const [isEditing, setIsEditing] = useState(false); // edit mode
+	const { onChangeTodo } = useContext(TodosContext);
 	return isEditing ? (
 		<>
 			<input
