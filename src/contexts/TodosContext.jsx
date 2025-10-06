@@ -1,10 +1,10 @@
-import { createContext } from "react";
+import { createContext, useContext } from "react";
 import { useImmerReducer } from "use-immer";
 import todosReducer from "../reducers/todosReducer";
 import initialTodos from "../data/initialTodos";
 
 const TodosContext = createContext(null);
-export default TodosContext;
+// export default TodosContext;
 
 export const TodosContextProvider = ({ children }) => {
 	const [todos, dispatch] = useImmerReducer(todosReducer, initialTodos);
@@ -34,3 +34,7 @@ export const TodosContextProvider = ({ children }) => {
 		</TodosContext>
 	);
 };
+
+export function useTodos() {
+	return useContext(TodosContext);
+}

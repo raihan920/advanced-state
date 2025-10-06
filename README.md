@@ -22,3 +22,4 @@ Branch hiararchy:
 3. use immer reducer
 4. add todo content layer
 5. using context
+6. using context lean
